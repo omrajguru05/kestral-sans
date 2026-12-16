@@ -4,7 +4,7 @@
 
 Kestral Sans is a compact sans-serif for interfaces and text. It is based on [Inter](https://github.com/rsms/inter), and it is free to use under the SIL Open Font License.
 
-**[Download the latest release](https://github.com/omrajguru05/kestral-sans/releases/latest)** · [View the specimen](specimen/index.html) · Version 3.000
+**[Download the latest release](https://github.com/omrajguru/kestral-sans/releases/latest)** · [View the specimen](specimen/index.html) · Version 3.000
 
 ## What is different from Inter
 
