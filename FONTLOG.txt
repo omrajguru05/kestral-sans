@@ -1,0 +1,47 @@
+FONTLOG for Kestral Sans
+========================
+
+This file records the changes and contributors for Kestral Sans,
+as recommended by the SIL Open Font License.
+
+
+Basic font information
+----------------------
+Kestral Sans is a sans-serif typeface for user interfaces and text.
+It is a derivative of Inter 4.1 (https://github.com/rsms/inter) and
+is released under the SIL Open Font License 1.1 (see OFL.txt).
+
+Kestral Sans makes these Inter alternates the default glyphs:
+  - cv11  single-storey a (upright styles; Inter's italics have no
+          single-storey alternate)
+  - cv12  compact f
+  - cv13  compact t
+  - ss01  open digits 3, 4, 6, 9
+
+Tabular, superscript, subscript, numerator, denominator and fraction
+features were extended so they keep working with the new defaults.
+
+
+ChangeLog
+---------
+2026-12-16  Version 3.000 (first public release)
+  - Added open digits (ss01) as default.
+
+2026-12-16  Version 2.000 (internal)
+  - Added single-storey a (cv11) as default.
+
+2026-12-16  Version 1.000 (internal)
+  - Initial derivative of Inter 4.1 with compact f and t
+    (cv12, cv13) as default; renamed family.
+
+
+Acknowledgements
+----------------
+N: Om Rajguru
+E: hi@omrajguru.in
+W: https://x.com/notomrajguru
+D: Kestral Sans design and modifications
+
+N: Rasmus Andersson and the Inter Project Authors
+W: https://rsms.me/inter/
+D: Original Inter typeface, on which Kestral Sans is based

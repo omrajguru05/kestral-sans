@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kestral Sans, a typeface by Om Rajguru</title>
+<link rel="stylesheet" href="../css/kestral-sans.css">
+<style>
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .vs > div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .vs .w { font-size: 64px; letter-spacing: -0.03em; font-weight: 600; line-height: 1.1; }
+  .vs .s { font-size: 18px; color: var(--mut); margin-top: 12px; line-height: 1.5; }
+  .vs .n { font-size: 22px; color: #ddd; margin-top: 10px; line-height: 1.6; }
+  .vs .n span { color: var(--dim); font-size: 13px; display: inline-block; width: 90px; }
+  :root { --bg:#0e0e0f; --panel:#161618; --line:#26262a; --fg:#f4f4f5; --mut:#8b8b92; --dim:#5a5a61; --acc:#7c8cff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Kestral Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  .tag { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); margin: 0 0 20px; }
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+
+  /* nav */
+  nav { display: flex; align-items: center; gap: 28px; height: 64px; font-size: 14px; color: var(--mut); }
+  nav .logo { color: var(--fg); font-weight: 600; font-size: 16px; letter-spacing: -0.01em; margin-right: auto; }
+  nav .btn { color: var(--fg); background: #232326; padding: 7px 14px; border-radius: 8px; }
+
+  /* hero */
+  .hero h1 { font-size: 72px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 600; margin: 0 0 24px; font-variation-settings: "opsz" 32; max-width: 900px; }
+  .hero p:not(.tag) { font-size: 22px; line-height: 1.55; color: var(--mut); max-width: 640px; margin: 0 0 32px; }
+  .hero p b { color: var(--fg); font-weight: 500; }
+  .cta { display: inline-flex; gap: 12px; }
+  .cta a { font-size: 15px; font-weight: 500; padding: 11px 18px; border-radius: 10px; text-decoration: none; }
+  .cta .p { background: var(--fg); color: #000; }
+  .cta .s { color: var(--fg); border: 1px solid var(--line); }
+
+  /* features */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .card h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .card p { font-size: 15px; line-height: 1.55; color: var(--mut); margin: 0; }
+
+  /* app ui */
+  .app { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 220px 1fr; font-size: 13px; }
+  .side { border-right: 1px solid var(--line); padding: 16px 10px; color: var(--mut); }
+  .side div { padding: 6px 10px; border-radius: 6px; }
+  .side .on { background: #222225; color: var(--fg); }
+  .side .h { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .05em; margin-top: 14px; }
+  .list .r { display: grid; grid-template-columns: 80px 1fr 110px 90px; gap: 12px; padding: 11px 18px; border-bottom: 1px solid var(--line); align-items: center; }
+  .list .r.head { color: var(--dim); font-size: 12px; }
+  .id { color: var(--dim); font-feature-settings: "tnum"; }
+  .pill { font-size: 11.5px; padding: 2px 8px; border-radius: 99px; background: #23232a; color: #b9bcff; justify-self: start; }
+  .pill.g { color: #7ee2a8; background: #18261e; }
+  .pill.y { color: #f2cc72; background: #2a2416; }
+
+  /* editorial */
+  .article { display: grid; grid-template-columns: 1fr 300px; gap: 56px; }
+  .article h2 { font-size: 40px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 600; margin: 0 0 20px; font-variation-settings: "opsz" 32; }
+  .article p { font-size: 18px; line-height: 1.7; color: #c7c7cc; margin: 0 0 18px; }
+  .article blockquote { margin: 28px 0; padding-left: 20px; border-left: 2px solid var(--acc); font-size: 24px; line-height: 1.4; font-style: italic; color: var(--fg); letter-spacing: -0.01em; }
+  .stats { display: grid; gap: 24px; align-content: start; }
+  .stat b { display: block; font-size: 44px; font-weight: 600; letter-spacing: -0.03em; font-feature-settings: "tnum"; }
+  .stat span { color: var(--mut); font-size: 14px; }
+
+  /* specimen */
+  .big { font-size: 160px; line-height: 1; letter-spacing: -0.04em; font-weight: 600; margin: 0; font-variation-settings: "opsz" 32; }
+  .chars { font-size: 30px; line-height: 1.5; color: #d4d4d8; letter-spacing: -0.005em; word-break: break-all; }
+  .weights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
+  .weights div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; font-size: 44px; letter-spacing: -0.02em; }
+  .weights small { display: block; font-size: 12px; color: var(--dim); letter-spacing: 0; margin-top: 6px; }
+
+  /* light mode */
+  .light { background: #fafaf9; color: #111; }
+  .light .tag { color: #9a9a9f; }
+  .light h2 { font-size: 48px; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 16px; font-variation-settings: "opsz" 32; }
+  .light p:not(.tag) { font-size: 19px; line-height: 1.6; color: #555; max-width: 680px; margin: 0; }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 20px; }
+    nav span:not(.logo):not(.btn) { display: none; }
+    .hero h1 { font-size: 44px; }
+    .hero p:not(.tag) { font-size: 18px; }
+    .grid, .article { grid-template-columns: 1fr; gap: 16px; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .stat b { font-size: 32px; }
+    .app { grid-template-columns: 1fr; }
+    .side { display: none; }
+    .list .r { grid-template-columns: 70px 1fr 90px; }
+    .list .r > :last-child { display: none; }
+    .big { font-size: 110px; }
+    .chars { font-size: 22px; }
+    .weights { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav><span class="logo">Kestral Sans</span><span>Product</span><span>Customers</span><span>Pricing</span><span>Docs</span><a class="btn" href="https://github.com/omrajguru05/kestral-sans/releases/latest" style="text-decoration:none">Download</a></nav>
+</div>
+
+<section><div class="wrap">
+  <p class="tag">Typeface · Version 3.000 · SIL Open Font License</p>
+  <p class="big" style="font-size:120px">Kestral Sans</p>
+  <p style="font-size:22px;line-height:1.55;color:var(--mut);max-width:680px;margin:24px 0 0">Kestral Sans is a compact sans-serif for interfaces and text, designed by <b style="color:var(--fg);font-weight:500">Om Rajguru</b> and based on Inter. It comes in 9 weights with true italics and an optical-size axis, and it is free for personal and commercial use.</p>
+  <p style="font-size:14px;color:var(--dim);margin-top:16px"><a href="https://x.com/notomrajguru" style="color:var(--mut)">x.com/notomrajguru</a> · <a href="mailto:hi@omrajguru.in" style="color:var(--mut)">hi@omrajguru.in</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <p class="tag">What's different from Inter</p>
+  <div class="vs" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div><div class="w">a</div><div class="s">Single-storey a</div></div>
+    <div><div class="w">f</div><div class="s">Compact f</div></div>
+    <div><div class="w">t</div><div class="s">Compact t</div></div>
+    <div><div class="w" style="font-size:clamp(32px,4.6vw,64px)">3469</div><div class="s">Open digits</div></div>
+  </div>
+</div></section>
+
+<section class="hero"><div class="wrap">
+  <p class="tag">In use: landing page</p>
+  <h1>The fastest way to plan, build and ship software.</h1>
+  <p><b>Designed for teams and agents to build software together.</b> Plan in shared projects, scale with cloud agents, and ship securely to production.</p>
+  <div class="cta"><a class="p" href="#">Start for free</a><a class="s" href="#">Talk to sales</a></div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="tag">Feature cards</p>
+  <div class="grid">
+    <div class="card"><h3>Shared projects</h3><p>Draft specs, split the work, and track it after the first commit with fewer status meetings.</p></div>
+    <div class="card"><h3>Cloud agents</h3><p>Hand off tasks to agents that run in the background and report back with tested changes.</p></div>
+    <div class="card"><h3>Secure by default</h3><p>SSO, audit logs and fine-grained permissions for every team that touches production.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="tag">App interface</p>
+  <div class="app">
+    <div class="side">
+      <div class="on">Inbox</div><div>My issues</div><div>Drafts</div>
+      <div class="h">Team</div><div>Frontend</div><div>Platform</div><div>Infrastructure</div>
+    </div>
+    <div class="list">
+      <div class="r head"><span>ID</span><span>Title</span><span>Status</span><span>Updated</span></div>
+      <div class="r"><span class="id">ENG-1042</span><span>Refactor the auth flow to support passkeys</span><span class="pill">In progress</span><span class="id">2h ago</span></div>
+      <div class="r"><span class="id">ENG-1039</span><span>Fix flaky test in deploy pipeline</span><span class="pill g">Done</span><span class="id">5h ago</span></div>
+      <div class="r"><span class="id">ENG-1031</span><span>After-hours alerts fire twice for staging</span><span class="pill y">Triage</span><span class="id">1d ago</span></div>
+      <div class="r"><span class="id">ENG-1027</span><span>Add filter and sort to the projects table</span><span class="pill">In progress</span><span class="id">2d ago</span></div>
+      <div class="r"><span class="id">ENG-1018</span><span>Draft the Q1 platform roadmap</span><span class="pill g">Done</span><span class="id">4d ago</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="tag">Article / blog</p>
+  <div class="article">
+    <div>
+      <h2>How small teams ship faster with fewer meetings</h2>
+      <p>Most of the friction in software isn't technical. It's the gap between deciding what to build and the first line of code, filled with status updates, handoffs and context that gets lost along the way.</p>
+      <blockquote>“The best teams treat planning as a living document, not a ceremony.”</blockquote>
+      <p>When the plan, the work and the result all live in the same place, the after-the-fact reporting simply disappears. Teams spend that time on the craft itself.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3.4×</b><span>faster from spec to first deploy</span></div>
+      <div class="stat"><b>41%</b><span>fewer recurring meetings</span></div>
+      <div class="stat"><b>12,800</b><span>teams shipping every week</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="tag">Specimen</p>
+  <p class="big">Aa ft</p>
+  <p class="chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 !?&amp;@#%(){}“”→ fifty, after, staff, little, fortify</p>
+  <div class="weights">
+    <div style="font-weight:300">Aa<small>Light 300</small></div>
+    <div style="font-weight:400">Aa<small>Regular 400</small></div>
+    <div style="font-weight:600">Aa<small>SemiBold 600</small></div>
+    <div style="font-weight:800">Aa<small>ExtraBold 800</small></div>
+  </div>
+</div></section>
+
+<section class="light"><div class="wrap">
+  <p class="tag">Light background</p>
+  <h2>Built for focus.</h2>
+  <p>The same typeface on a light background: tight, compact letters with a calm rhythm that stays readable at every size, from tiny labels to large headlines.</p>
+</div></section>
+
+<footer class="wrap" style="padding:40px 32px;color:var(--dim);font-size:13px">Kestral Sans 3.000 · © 2026 Om Rajguru · Based on Inter © 2016 The Inter Project Authors · SIL Open Font License 1.1</footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* Kestral Sans 3.000, SIL Open Font License 1.1. By Om Rajguru, based on Inter. */
+
+@font-face {
+  font-family: "Kestral Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/webfonts/KestralSans-Variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Kestral Sans";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/webfonts/KestralSans-Italic-Variable.woff2") format("woff2");
+}
